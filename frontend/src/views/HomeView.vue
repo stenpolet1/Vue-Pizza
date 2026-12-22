@@ -82,12 +82,14 @@
                     :key="item.id"
                     class="ingredients__item"
                   >
-                    <span
-                      class="filling"
-                      :class="`filling--${item.image.replace('filling/', '').replace('.svg', '')}`"
-                    >
-                      {{ item.name }}
-                    </span>
+                    <AppDrag :transfer-data="item">
+                      <span
+                        class="filling"
+                        :class="`filling--${item.image.replace('filling/', '').replace('.svg', '')}`"
+                      >
+                        {{ item.name }}
+                      </span>
+                    </AppDrag>
 
                     <div class="counter counter--orange ingredients__counter">
                       <button
@@ -130,13 +132,15 @@
           </label>
 
           <div class="content__constructor">
-            <div class="pizza pizza--foundation--big-tomato">
-              <div class="pizza__wrapper">
-                <div class="pizza__filling pizza__filling--ananas"></div>
-                <div class="pizza__filling pizza__filling--bacon"></div>
-                <div class="pizza__filling pizza__filling--cheddar"></div>
+            <AppDrop @drop="onDropIngredient">
+              <div class="pizza pizza--foundation--big-tomato">
+                <div class="pizza__wrapper">
+                  <div class="pizza__filling pizza__filling--ananas"></div>
+                  <div class="pizza__filling pizza__filling--bacon"></div>
+                  <div class="pizza__filling pizza__filling--cheddar"></div>
+                </div>
               </div>
-            </div>
+            </AppDrop>
           </div>
 
           <div class="content__result">
@@ -155,8 +159,14 @@ import ingredients from "@/mocks/ingredients.json";
 import misc from "@/mocks/misc.json";
 import sauces from "@/mocks/sauces.json";
 import sizes from "@/mocks/sizes.json";
+import AppDrag from "@/common/components/AppDrag.vue";
+import AppDrop from "@/common/components/AppDrop.vue";
 
 const sizeClasses = ["small", "normal", "big"];
+
+const onDropIngredient = (ingredient) => {
+  console.log(ingredient);
+};
 </script>
 
 <style lang="scss" scoped>
@@ -546,7 +556,6 @@ const sizeClasses = ["small", "normal", "big"];
     background-repeat: no-repeat;
     background-position: center;
     background-size: 80% 80%;
-
   }
 
   &--tomatoes::before {
@@ -870,7 +879,7 @@ const sizeClasses = ["small", "normal", "big"];
     width: 100%;
     height: 100%;
 
-    content: '';
+    content: "";
 
     background-image: inherit;
   }
